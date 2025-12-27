@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Something for You, Love</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/imagenes/icon.png">
+    <style>
+        /* --- your original CSS stays the same until the gallery --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --violet: #d781da;
+            --dark-purple: #3a1335;
+            --black: #000000;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #852b71, #380f2f);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(129, 73, 117, 0.3);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(20deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+        }
+
+
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d781da, #3a1335);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: transform 1s ease, opacity 1s ease;
+        }
+
+        .welcome-screen.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+
+        .password-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            transform: translateZ(20px);
+            border: 3px solid purple;
+        }
+
+        .password-form h2 {
+            color: purple;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid purple;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            text-align: center;
+            transition: all 0.3s;
+            background-color: #f6eef9;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #845ba6;
+            box-shadow: 0 0 15px rgba(166, 123, 91, 0.3);
+            transform: scale(1.02);
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, #c97d90, #a65b84);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(166, 91, 150, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(142, 91, 166, 0.5);
+        }
+
+
+        .welcome-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #cfb9e8, #d28ccc);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 101;
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            border: 5px solid #915ba6;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .welcome-message h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 32px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-message p {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-close-btn {
+            background-color: white;
+            color: #885ba6;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-close-btn:hover {
+            transform: scale(1.05);
+        }
+
+
+        .header {
+            background: linear-gradient(to right, #9a7dc9, #5b60a6);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+
+        .tabs {
+            display: flex;
+            background-color: #d3c7f3;
+            overflow-x: auto;
+            z-index: 1;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab {
+            padding: 18px 25px;
+            cursor: pointer;
+            background-color: #e4b9e8;
+            border-right: 1px solid #d28ccf;
+            flex: 1;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            font-weight: bold;
+        }
+
+        .tab:hover {
+            background-color: #d28cc3;
+        }
+
+        .tab.active {
+            background: linear-gradient(to bottom, #ba7dc9, #975ba6);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(166, 123, 91, 0.4);
+        }
+
+
+        .content {
+            padding: 35px;
+            min-height: 500px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .love-letter {
+            background-color: #F9F5EE;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(166, 123, 91, 0.3);
+            text-align: center;
+            border: 2px solid #ca8cd2;
+        }
+
+        .prompt {
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: #a65b9c;
+            font-weight: bold;
+        }
+
+        .love-btn {
+            background: linear-gradient(to right, #c07dc9, #a65ba0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(166, 123, 91, 0.3);
+        }
+
+        .love-btn:hover {
+            transform: scale(1.05);
+        }
+
+
+        .message {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            border-left: 5px solid #a65ba2;
+            display: none;
+            animation: expand 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            line-height: 1.6;
+            font-size: 17px;
+        }
+
+        @keyframes expand {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+
+            to {
+                opacity: 1;
+                max-height: 300px;
+            }
+        }
+
+
+        /* 🎶 Cute Music Buttons */
+        .songs-list {
+            list-style-type: none;
+        }
+
+        .songs-list li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f9eef9;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(138, 91, 166, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .songs-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+        }
+
+        .song-btn {
+            background: linear-gradient(to right, #c97dbc, #945ba6);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 10px rgba(255, 102, 178, 0.3);
+        }
+
+        .song-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(255, 102, 178, 0.4);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 180px;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) rotate(2deg);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(166, 91, 147, 0.85);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* ✅ Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(126, 91, 166, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            padding: 10px 15px;
+            transition: background 0.3s, transform 0.3s;
+            user-select: none;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .lightbox-close {
+            top: 20px;
+            right: 25px;
+            font-size: 32px;
+        }
+
+        .lightbox-prev {
+            left: 30px;
+        }
+
+        .lightbox-next {
+            right: 30px;
+        }
+
+        @media (max-width: 600px) {
+
+            .lightbox-prev,
+            .lightbox-next {
+                font-size: 28px;
+                padding: 8px 12px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #ecc7f3;
+            color: #9d5ba6;
+            font-weight: bold;
+        }
+
+        .notes-list {
+            list-style-type: none;
+        }
+
+        .notes-list li {
+            padding: 18px;
+            margin-bottom: 18px;
+            background-color: #f3c7ec;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(157, 91, 166, 0.25);
+            transition: transform 0.3s;
+        }
+
+        .notes-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(151, 91, 166, 0.35);
+        }
+
+        .notes-list li:before {
+            content: "✦";
+            margin-right: 15px;
+            color: #975ba6;
+            font-size: 22px;
+        }
+
+
+        .teddy-bear {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.08;
+            pointer-events: none;
+            font-size: 80px;
+            color: #c67dc9;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #e0b9e8;
+            color: #8d668d;
+            font-weight: bold;
+        }
+
+        /* 📱 MOBILE RESPONSIVE FIXES */
+        @media (max-width: 768px) {
+
+            body {
+                padding: 10px;
+                align-items: flex-start;
+            }
+
+            .container {
+                border-radius: 18px;
+                margin-top: 10px;
+            }
+
+            /* Header */
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            /* Tabs become scrollable & compact */
+            .tabs {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .tab {
+                min-width: 120px;
+                padding: 14px 10px;
+                font-size: 14px;
+            }
+
+            /* Content spacing */
+            .content {
+                padding: 20px;
+            }
+
+            /* Love letter */
+            .prompt {
+                font-size: 22px;
+            }
+
+            .love-btn {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+
+            .message {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            /* Songs list */
+            .songs-list li {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .song-btn {
+                width: 45px;
+                height: 45px;
+            }
+
+            /* Gallery */
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .gallery-item {
+                height: 140px;
+            }
+
+            .gallery-caption {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+            /* Notes */
+            .notes-list li {
+                font-size: 14px;
+                padding: 14px;
+            }
+
+            /* Welcome / password screen */
+            .password-form {
+                padding: 25px;
+            }
+
+            .password-form h2 {
+                font-size: 22px;
+            }
+
+            .password-input {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            .submit-btn {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+
+            /* Welcome message popup */
+            .welcome-message h2 {
+                font-size: 24px;
+            }
+
+            .welcome-message p {
+                font-size: 16px;
+            }
+
+            /* Teddy bears hidden on small screens */
+            .teddy-bear {
+                display: none;
+            }
+        }
+
+        /* 📱 EXTRA SMALL PHONES */
+        @media (max-width: 420px) {
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 180px;
+            }
+
+            .tab {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Lightbox (added for gallery expand/next/prev) -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <span class="lightbox-prev" id="lightboxPrev">&#10094;</span>
+        <img src="" alt="Expanded photo" id="lightboxImg">
+        <span class="lightbox-next" id="lightboxNext">&#10095;</span>
+    </div>
+
+    <!-- 💖 Your existing website starts here -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="password-form">
+            <h2>Hola mi principe, ¿Sabes la palabra secreta? ✂️</h2>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Palabra secreta...">
+            <button class="submit-btn" id="submitBtn">Enter</button>
+        </div>
+    </div>
+
+    <div class="welcome-message" id="welcomeMessage">
+        <h2>Hola mi vidaaaaa!</h2>
+        <p>¿Estás listo para una sorpresa :3?</p>
+        <button class="welcome-close-btn" id="welcomeCloseBtn">Empieza a mirar</button>
+    </div>
+
+
+    <div class="container">
+        <div class="hearts-container" id="heartsContainer"></div>
+
+
+        <div class="teddy-bear" style="top: 50px; left: 30px;">🫄🏼</div>
+        <div class="teddy-bear" style="bottom: 50px; right: 30px;">🫄🏼</div>
+        <div class="teddy-bear" style="top: 150px; right: 100px;">🫄🏼</div>
+        <div class="teddy-bear" style="bottom: 150px; left: 100px;">🫄🏼</div>
+
+
+        <div class="header">
+            <h1>Para ti mi vida 💖</h1>
+            <p>Un lugar especial para ti mi vida :3</p>
+        </div>
+
+
+        <div class="tabs">
+            <div class="tab active" data-tab="love-letter">Cartica de amor 💌</div>
+            <div class="tab" data-tab="music">Amor para mis oidos 🎵</div>
+            <div class="tab" data-tab="gallery">Recuerditos 🖼️</div>
+            <div class="tab" data-tab="notes">Noticas :3 📝</div>
+        </div>
+
+
+        <div class="content">
+            <div class="tab-content active" id="love-letter">
+                <div class="love-letter">
+                    <div class="prompt">Si me amas presiona el botón</div>
+                    <button class="love-btn" id="loveBtn">¿Me amas? 🥹</button>
+                    <div class="message" id="secretMessage">
+                        Hola mi niño precioso, antes que nada feliz Navidad, amorcito<br>
+                        <br>
+                        <p>Sigo sin creer que esta es nuestra segunda Navidad juntos</p>
+                        <p>y deseo yo que sean muchas más a tu lado</p>
+                        <br>
+                        <p>Me siento muy feliz de tener a alguien como tú en mi vida, en este tiempo que he compartido
+                            contigo me ha enseñado muchas cosas, contigo realmente he aprendido a amar como nunca antes
+                            lo había hecho</p>
+                        <br>
+                        <p>Le diste un nuevo sentido a mi vida y me siento muy agradecido contigo por eso</p>
+                        <p>Gracias por amarme, aguantarme y darme la oportunidad de reinventarme como persona y ser una
+                            mejor persona a tu lado</p>
+                        <br>
+                        <p>Le diste un giro de 360 grados a mi vida y en serio espero que logremos superar todos los
+                            problemas que hemos vivido últimamente</p>
+                        <br>
+                        <p>Quiero que sepas que todo lo que te he prometido y todos los planes que tenemos pendientes
+                            los tengo presentes a diario, y estoy dando lo mejor de mí día a día para cumplirlos</p>
+                        <br>
+                        <p>Aunque sientas que a veces los evado o no los menciono, día a día están en mi cabeza y estoy
+                            dando lo mejor de mí para alcanzarlos</p>
+                        <br>
+                        <p>Te amo demasiado y te seguiré amando por siempre,</p>
+                        <p>sin importar qué</p>
+                        <p>Quiero que sepas eso y que siempre lo tengas presente</p>
+                        <br>
+                        <p>Feliz Navidad, amor</p>
+                        <p>Y en serio, gracias por estar aquí para mí, aunque para ti también sea difícil</p>
+                        <br>
+                        <p>Te amo demasiadooooooo</p>
+                        <p>Muaaaa :3</p>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="tab-content" id="music">
+                <h2>Canciones que hacen pensar en ti :3 🎶</h2>
+                <ul class="songs-list">
+                    <li>
+                        Bound To You – Christina Aguilera
+                        <button class="song-btn" data-src="music/song1.mp3"><i class="fas fa-play"></i></button>
+                    </li>
+                    <li>
+                        Daydreamin' – Ariana Grande
+                        <button class="song-btn" data-src="music/song2.mp3"><i class="fas fa-play"></i></button>
+                    </li>
+                    <li>
+                        Sauvignon Blanc - Rosalia
+                        <button class="song-btn" data-src="music/song3.mp3"><i class="fas fa-play"></i></button>
+                    </li>
+                    <li>
+                        The Right Man - Christina Aguilera
+                        <button class="song-btn" data-src="music/song4.mp3"><i class="fas fa-play"></i></button>
+                    </li>
+                    <li>
+                        Valentine – Laufey
+                        <button class="song-btn" data-src="music/song5.mp3"><i class="fas fa-play"></i></button>
+                    </li>
+                </ul>
+                <audio id="musicPlayer" controls style="display:none;"></audio>
+            </div>
+
+
+            <div class="tab-content" id="gallery">
+                <h2>Momentos juntos :3 📸</h2>
+                <div class="gallery">
+                    <div class="gallery-item"><img src="imagenes/foto1.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto2.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto3.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto4.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto5.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto6.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto7.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto8.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto9.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto10.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto11.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto12.png" alt="">
+                    </div>
+                    <div class="gallery-item"><img src="imagenes/foto13.png" alt="">
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="tab-content" id="notes">
+                <h2>Little Notes & Reminders 💌</h2>
+                <ul class="notes-list">
+                    <li>• Siempre serás el amor de mi vida :3</li>
+                    <li>• Tienes la capacidad de comerte el mundo</li>
+                    <li>• Por hoy y siempre mi zahir eterno</li>
+                    <li>• Mi oersona favorita en mi mundo eres tú</li>
+                    <li>• Te amo más de lo que te imaginas</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="footer">Made with all my love :p</div>
+
+        <script>
+            /* 🎵 Your existing JavaScript remains unchanged */
+
+            const tabs = document.querySelectorAll(".tab");
+            const contents = document.querySelectorAll(".tab-content");
+            tabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    tabs.forEach(t => t.classList.remove("active"));
+                    contents.forEach(c => c.classList.remove("active"));
+                    tab.classList.add("active");
+                    document.getElementById(tab.dataset.tab).classList.add("active");
+                });
+            });
+
+            document.getElementById("loveBtn").addEventListener("click", () => {
+                const msg = document.getElementById("secretMessage");
+                msg.style.display = msg.style.display === "block" ? "none" : "block";
+            });
+
+            const heartsContainer = document.getElementById("heartsContainer");
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.textContent = "✂️";
+                heart.style.top = Math.random() * 100 + "%";
+                heart.style.left = Math.random() * 100 + "%";
+                heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+                heartsContainer.appendChild(heart);
+            }
+
+
+            const submitBtn = document.getElementById("submitBtn");
+            const passwordInput = document.getElementById("passwordInput");
+            const welcomeScreen = document.getElementById("welcomeScreen");
+            const welcomeMessage = document.getElementById("welcomeMessage");
+            const welcomeCloseBtn = document.getElementById("welcomeCloseBtn");
+
+
+            submitBtn.addEventListener("click", () => {
+                if (passwordInput.value.trim().toLowerCase() === "zahir") {
+                    welcomeScreen.classList.add("hidden");
+                    welcomeMessage.style.display = "block";
+                } else {
+                    alert("Palabra incorrecta! Prueba de nuevo mi vida :3");
+                }
+            });
+            welcomeCloseBtn.addEventListener("click", () => { welcomeMessage.style.display = "none"; });
+
+
+            // 🎵 Cute music player buttons
+            const musicPlayer = document.getElementById("musicPlayer");
+            const songBtns = document.querySelectorAll(".song-btn");
+
+
+            songBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const isPlaying = btn.classList.contains("playing");
+                    const src = btn.getAttribute("data-src");
+
+
+                    songBtns.forEach(b => {
+                        b.classList.remove("playing");
+                        b.innerHTML = '<i class="fas fa-play"></i>';
+                    });
+
+
+                    if (!isPlaying) {
+                        musicPlayer.src = src;
+                        musicPlayer.play();
+                        btn.classList.add("playing");
+                        btn.innerHTML = '<i class="fas fa-pause"></i>';
+                        makeHeart(btn);
+                    } else {
+                        musicPlayer.pause();
+                    }
+                });
+            });
+
+
+            function makeHeart(btn) {
+                const heart = document.createElement("span");
+                heart.className = "floating-heart";
+                heart.innerHTML = "✂️";
+                document.body.appendChild(heart);
+                const rect = btn.getBoundingClientRect();
+                heart.style.position = "absolute";
+                heart.style.left = rect.left + "px";
+                heart.style.top = rect.top + "px";
+                heart.style.animation = "floatUp 1s ease-out forwards";
+                setTimeout(() => heart.remove(), 1000);
+            }
+
+
+            const style = document.createElement("style");
+            style.innerHTML = `
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff80b5;
+            animation: floatUp 1.2s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(-60px); opacity: 0; }
+        }`;
+            document.head.appendChild(style);
+
+            /* Expandable Gallery with Next/Prev */
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxNext = document.getElementById('lightboxNext');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+
+            let currentIndex = 0;
+
+            function showImage(index) {
+                currentIndex = index;
+                lightboxImg.src = galleryItems[index].src;
+                lightbox.classList.add('active');
+            }
+
+            galleryItems.forEach((img, i) => {
+                img.addEventListener('click', () => showImage(i));
+            });
+
+            lightboxClose.addEventListener('click', () => lightbox.classList.remove('active'));
+
+            lightboxNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentIndex = (currentIndex + 1) % galleryItems.length;
+                lightboxImg.src = galleryItems[currentIndex].src;
+            });
+
+            lightboxPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+                lightboxImg.src = galleryItems[currentIndex].src;
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) lightbox.classList.remove('active');
+            });
+
+            /* Optional: keyboard navigation */
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'ArrowRight') {
+                    currentIndex = (currentIndex + 1) % galleryItems.length;
+                    lightboxImg.src = galleryItems[currentIndex].src;
+                } else if (e.key === 'ArrowLeft') {
+                    currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+                    lightboxImg.src = galleryItems[currentIndex].src;
+                } else if (e.key === 'Escape') {
+                    lightbox.classList.remove('active');
+                }
+            });
+        </script>
+</body>
+
+</html>
